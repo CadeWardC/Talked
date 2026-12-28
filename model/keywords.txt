@@ -1,0 +1,171 @@
+▁DE A F EN ▁ME :1.5 #0.15 @deafen_me
+▁DE F END ▁ME :1.5 #0.10 @defend_me
+▁DE F END ING ▁ME :1.5 #0.10 @ignore
+▁DE F END ED ▁ME :1.5 #0.10 @ignore
+▁DE F E AT ▁ME :1.5 #0.10 @ignore
+▁DE A F EN ING ▁ME :1.5 #0.10 @ignore
+▁DE A F EN ING ▁TO ▁ME :1.5 #0.10 @ignore
+▁DE F END ▁TWO :1.5 #0.10 @ignore
+▁DE F END ▁TO :1.5 #0.10 @ignore
+▁DE F END ▁FOR :1.5 #0.10 @ignore
+▁DE F END ▁FOUR :1.5 #0.10 @ignore
+▁UN DE A F EN ▁ME :3.0 #0.05 @undeafen_me
+▁UN ▁DE A F EN ▁ME :3.0 #0.05 @undeafen_me
+▁UN DE A F ▁IN ▁ME :3.0 #0.05 @undeafen_me
+▁UN ▁DE A F ▁IN ▁ME :3.0 #0.05 @undeafen_me
+▁UN DE A F ▁AN ▁ME :3.0 #0.05 @undeafen_me
+▁UN ▁DE A F ▁AN ▁ME :3.0 #0.05 @undeafen_me
+▁UN DE FF EN ▁ME :3.0 #0.05 @undeafen_me
+▁UN ▁DE FF EN ▁ME :3.0 #0.05 @undeafen_me
+▁UN DE A F ▁AND ▁ME :3.0 #0.05 @undeafen_me
+▁UN ▁DE A F ▁AND ▁ME :3.0 #0.05 @undeafen_me
+▁DE A F EN ▁ONE :3.0 #0.05 @back_1
+▁UN DE A F EN ▁ONE :3.0 #0.05 @back_1
+▁UN ▁DE A F EN ▁ONE :3.0 #0.05 @back_1
+▁DE A F ▁IN ▁ONE :3.0 #0.05 @back_1
+▁UN DE A F ▁IN ▁ONE :3.0 #0.05 @back_1
+▁UN ▁DE A F ▁IN ▁ONE :3.0 #0.05 @back_1
+▁DE A F ▁AN ▁ONE :3.0 #0.05 @back_1
+▁UN DE A F ▁AN ▁ONE :3.0 #0.05 @back_1
+▁UN ▁DE A F ▁AN ▁ONE :3.0 #0.05 @back_1
+▁DE FF EN ▁ONE :3.0 #0.05 @back_1
+▁UN DE FF EN ▁ONE :3.0 #0.05 @back_1
+▁UN ▁DE FF EN ▁ONE :3.0 #0.05 @back_1
+▁DE A F ▁AND ▁ONE :3.0 #0.05 @back_1
+▁UN DE A F ▁AND ▁ONE :3.0 #0.05 @back_1
+▁UN ▁DE A F ▁AND ▁ONE :3.0 #0.05 @back_1
+▁DE A F EN ▁TWO :3.0 #0.05 @back_2
+▁UN DE A F EN ▁TWO :3.0 #0.05 @back_2
+▁UN ▁DE A F EN ▁TWO :3.0 #0.05 @back_2
+▁DE A F ▁IN ▁TWO :3.0 #0.05 @back_2
+▁UN DE A F ▁IN ▁TWO :3.0 #0.05 @back_2
+▁UN ▁DE A F ▁IN ▁TWO :3.0 #0.05 @back_2
+▁DE A F ▁AN ▁TWO :3.0 #0.05 @back_2
+▁UN DE A F ▁AN ▁TWO :3.0 #0.05 @back_2
+▁UN ▁DE A F ▁AN ▁TWO :3.0 #0.05 @back_2
+▁DE FF EN ▁TWO :3.0 #0.05 @back_2
+▁UN DE FF EN ▁TWO :3.0 #0.05 @back_2
+▁UN ▁DE FF EN ▁TWO :3.0 #0.05 @back_2
+▁DE A F ▁AND ▁TWO :3.0 #0.05 @back_2
+▁UN DE A F ▁AND ▁TWO :3.0 #0.05 @back_2
+▁UN ▁DE A F ▁AND ▁TWO :3.0 #0.05 @back_2
+▁DE A F EN ▁THREE :3.0 #0.05 @back_3
+▁UN DE A F EN ▁THREE :3.0 #0.05 @back_3
+▁UN ▁DE A F EN ▁THREE :3.0 #0.05 @back_3
+▁DE A F ▁IN ▁THREE :3.0 #0.05 @back_3
+▁UN DE A F ▁IN ▁THREE :3.0 #0.05 @back_3
+▁UN ▁DE A F ▁IN ▁THREE :3.0 #0.05 @back_3
+▁DE A F ▁AN ▁THREE :3.0 #0.05 @back_3
+▁UN DE A F ▁AN ▁THREE :3.0 #0.05 @back_3
+▁UN ▁DE A F ▁AN ▁THREE :3.0 #0.05 @back_3
+▁DE FF EN ▁THREE :3.0 #0.05 @back_3
+▁UN DE FF EN ▁THREE :3.0 #0.05 @back_3
+▁UN ▁DE FF EN ▁THREE :3.0 #0.05 @back_3
+▁DE A F ▁AND ▁THREE :3.0 #0.05 @back_3
+▁UN DE A F ▁AND ▁THREE :3.0 #0.05 @back_3
+▁UN ▁DE A F ▁AND ▁THREE :3.0 #0.05 @back_3
+▁DE A F EN ▁FOUR :3.0 #0.05 @back_4
+▁UN DE A F EN ▁FOUR :3.0 #0.05 @back_4
+▁UN ▁DE A F EN ▁FOUR :3.0 #0.05 @back_4
+▁DE A F ▁IN ▁FOUR :3.0 #0.05 @back_4
+▁UN DE A F ▁IN ▁FOUR :3.0 #0.05 @back_4
+▁UN ▁DE A F ▁IN ▁FOUR :3.0 #0.05 @back_4
+▁DE A F ▁AN ▁FOUR :3.0 #0.05 @back_4
+▁UN DE A F ▁AN ▁FOUR :3.0 #0.05 @back_4
+▁UN ▁DE A F ▁AN ▁FOUR :3.0 #0.05 @back_4
+▁DE FF EN ▁FOUR :3.0 #0.05 @back_4
+▁UN DE FF EN ▁FOUR :3.0 #0.05 @back_4
+▁UN ▁DE FF EN ▁FOUR :3.0 #0.05 @back_4
+▁DE A F ▁AND ▁FOUR :3.0 #0.05 @back_4
+▁UN DE A F ▁AND ▁FOUR :3.0 #0.05 @back_4
+▁UN ▁DE A F ▁AND ▁FOUR :3.0 #0.05 @back_4
+▁DE A F EN ▁F IVE :3.0 #0.05 @back_5
+▁UN DE A F EN ▁F IVE :3.0 #0.05 @back_5
+▁UN ▁DE A F EN ▁F IVE :3.0 #0.05 @back_5
+▁DE A F ▁IN ▁F IVE :3.0 #0.05 @back_5
+▁UN DE A F ▁IN ▁F IVE :3.0 #0.05 @back_5
+▁UN ▁DE A F ▁IN ▁F IVE :3.0 #0.05 @back_5
+▁DE A F ▁AN ▁F IVE :3.0 #0.05 @back_5
+▁UN DE A F ▁AN ▁F IVE :3.0 #0.05 @back_5
+▁UN ▁DE A F ▁AN ▁F IVE :3.0 #0.05 @back_5
+▁DE FF EN ▁F IVE :3.0 #0.05 @back_5
+▁UN DE FF EN ▁F IVE :3.0 #0.05 @back_5
+▁UN ▁DE FF EN ▁F IVE :3.0 #0.05 @back_5
+▁DE A F ▁AND ▁F IVE :3.0 #0.05 @back_5
+▁UN DE A F ▁AND ▁F IVE :3.0 #0.05 @back_5
+▁UN ▁DE A F ▁AND ▁F IVE :3.0 #0.05 @back_5
+▁DE A F EN ▁SIX :3.0 #0.05 @back_6
+▁UN DE A F EN ▁SIX :3.0 #0.05 @back_6
+▁UN ▁DE A F EN ▁SIX :3.0 #0.05 @back_6
+▁DE A F ▁IN ▁SIX :3.0 #0.05 @back_6
+▁UN DE A F ▁IN ▁SIX :3.0 #0.05 @back_6
+▁UN ▁DE A F ▁IN ▁SIX :3.0 #0.05 @back_6
+▁DE A F ▁AN ▁SIX :3.0 #0.05 @back_6
+▁UN DE A F ▁AN ▁SIX :3.0 #0.05 @back_6
+▁UN ▁DE A F ▁AN ▁SIX :3.0 #0.05 @back_6
+▁DE FF EN ▁SIX :3.0 #0.05 @back_6
+▁UN DE FF EN ▁SIX :3.0 #0.05 @back_6
+▁UN ▁DE FF EN ▁SIX :3.0 #0.05 @back_6
+▁DE A F ▁AND ▁SIX :3.0 #0.05 @back_6
+▁UN DE A F ▁AND ▁SIX :3.0 #0.05 @back_6
+▁UN ▁DE A F ▁AND ▁SIX :3.0 #0.05 @back_6
+▁DE A F EN ▁SE VE N :3.0 #0.05 @back_7
+▁UN DE A F EN ▁SE VE N :3.0 #0.05 @back_7
+▁UN ▁DE A F EN ▁SE VE N :3.0 #0.05 @back_7
+▁DE A F ▁IN ▁SE VE N :3.0 #0.05 @back_7
+▁UN DE A F ▁IN ▁SE VE N :3.0 #0.05 @back_7
+▁UN ▁DE A F ▁IN ▁SE VE N :3.0 #0.05 @back_7
+▁DE A F ▁AN ▁SE VE N :3.0 #0.05 @back_7
+▁UN DE A F ▁AN ▁SE VE N :3.0 #0.05 @back_7
+▁UN ▁DE A F ▁AN ▁SE VE N :3.0 #0.05 @back_7
+▁DE FF EN ▁SE VE N :3.0 #0.05 @back_7
+▁UN DE FF EN ▁SE VE N :3.0 #0.05 @back_7
+▁UN ▁DE FF EN ▁SE VE N :3.0 #0.05 @back_7
+▁DE A F ▁AND ▁SE VE N :3.0 #0.05 @back_7
+▁UN DE A F ▁AND ▁SE VE N :3.0 #0.05 @back_7
+▁UN ▁DE A F ▁AND ▁SE VE N :3.0 #0.05 @back_7
+▁DE A F EN ▁E IGHT :3.0 #0.05 @back_8
+▁UN DE A F EN ▁E IGHT :3.0 #0.05 @back_8
+▁UN ▁DE A F EN ▁E IGHT :3.0 #0.05 @back_8
+▁DE A F ▁IN ▁E IGHT :3.0 #0.05 @back_8
+▁UN DE A F ▁IN ▁E IGHT :3.0 #0.05 @back_8
+▁UN ▁DE A F ▁IN ▁E IGHT :3.0 #0.05 @back_8
+▁DE A F ▁AN ▁E IGHT :3.0 #0.05 @back_8
+▁UN DE A F ▁AN ▁E IGHT :3.0 #0.05 @back_8
+▁UN ▁DE A F ▁AN ▁E IGHT :3.0 #0.05 @back_8
+▁DE FF EN ▁E IGHT :3.0 #0.05 @back_8
+▁UN DE FF EN ▁E IGHT :3.0 #0.05 @back_8
+▁UN ▁DE FF EN ▁E IGHT :3.0 #0.05 @back_8
+▁DE A F ▁AND ▁E IGHT :3.0 #0.05 @back_8
+▁UN DE A F ▁AND ▁E IGHT :3.0 #0.05 @back_8
+▁UN ▁DE A F ▁AND ▁E IGHT :3.0 #0.05 @back_8
+▁DE A F EN ▁NINE :3.0 #0.05 @back_9
+▁UN DE A F EN ▁NINE :3.0 #0.05 @back_9
+▁UN ▁DE A F EN ▁NINE :3.0 #0.05 @back_9
+▁DE A F ▁IN ▁NINE :3.0 #0.05 @back_9
+▁UN DE A F ▁IN ▁NINE :3.0 #0.05 @back_9
+▁UN ▁DE A F ▁IN ▁NINE :3.0 #0.05 @back_9
+▁DE A F ▁AN ▁NINE :3.0 #0.05 @back_9
+▁UN DE A F ▁AN ▁NINE :3.0 #0.05 @back_9
+▁UN ▁DE A F ▁AN ▁NINE :3.0 #0.05 @back_9
+▁DE FF EN ▁NINE :3.0 #0.05 @back_9
+▁UN DE FF EN ▁NINE :3.0 #0.05 @back_9
+▁UN ▁DE FF EN ▁NINE :3.0 #0.05 @back_9
+▁DE A F ▁AND ▁NINE :3.0 #0.05 @back_9
+▁UN DE A F ▁AND ▁NINE :3.0 #0.05 @back_9
+▁UN ▁DE A F ▁AND ▁NINE :3.0 #0.05 @back_9
+▁DE A F EN ▁T EN :3.0 #0.05 @back_10
+▁UN DE A F EN ▁T EN :3.0 #0.05 @back_10
+▁UN ▁DE A F EN ▁T EN :3.0 #0.05 @back_10
+▁DE A F ▁IN ▁T EN :3.0 #0.05 @back_10
+▁UN DE A F ▁IN ▁T EN :3.0 #0.05 @back_10
+▁UN ▁DE A F ▁IN ▁T EN :3.0 #0.05 @back_10
+▁DE A F ▁AN ▁T EN :3.0 #0.05 @back_10
+▁UN DE A F ▁AN ▁T EN :3.0 #0.05 @back_10
+▁UN ▁DE A F ▁AN ▁T EN :3.0 #0.05 @back_10
+▁DE FF EN ▁T EN :3.0 #0.05 @back_10
+▁UN DE FF EN ▁T EN :3.0 #0.05 @back_10
+▁UN ▁DE FF EN ▁T EN :3.0 #0.05 @back_10
+▁DE A F ▁AND ▁T EN :3.0 #0.05 @back_10
+▁UN DE A F ▁AND ▁T EN :3.0 #0.05 @back_10
+▁UN ▁DE A F ▁AND ▁T EN :3.0 #0.05 @back_10
