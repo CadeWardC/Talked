@@ -4,28 +4,29 @@ import {
   entersState,
   joinVoiceChannel,
 } from '@discordjs/voice';
-import { decide } from './decide.js';
 import { Listener } from './spotter.js';
 
-/** The bot sitting in one server's voice channel. */
+/** One bot sitting in one voice channel, passing on the phrases it hears. */
 export class Room {
   #guild;
-  #store;
   #spotter;
-  #debug;
+  #onPhrase;
+  #onHearing;
   #connection;
   #listeners = new Map();
-  #lastChange = new Map();
 
-  constructor({ guild, channel, store, spotter, debug }) {
+  /** `guild` must come from the client of the bot that should join. */
+  constructor({ guild, channelId, spotter, onPhrase, onHearing = () => {} }) {
     this.#guild = guild;
-    this.#store = store;
     this.#spotter = spotter;
-    this.#debug = debug;
-    this.channelId = channel.id;
+    this.#onPhrase = onPhrase;
+    this.#onHearing = onHearing;
+    this.channelId = channelId;
     this.#connection = joinVoiceChannel({
-      channelId: channel.id,
+      channelId,
       guildId: guild.id,
+      // The library allows one connection per server per group, so each bot gets its own.
+      group: guild.client.user.id,
       adapterCreator: guild.voiceAdapterCreator,
       selfDeaf: false, // it has to hear the call
       selfMute: true,
@@ -35,8 +36,18 @@ export class Room {
     this.#connection.receiver.speaking.on('start', (userId) => this.#listenTo(userId));
   }
 
-  ready() {
-    return entersState(this.#connection, VoiceConnectionStatus.Ready, 20_000);
+  /** Waits for the bot to be connected; closes the room if it can't. */
+  async opened() {
+    try {
+      await entersState(this.#connection, VoiceConnectionStatus.Ready, 20_000);
+    } catch {
+      this.close();
+      throw new Error('I couldn\'t connect to that voice channel. Check that I have permission to join it.');
+    }
+  }
+
+  get listening() {
+    return this.#connection.state.status === VoiceConnectionStatus.Ready;
   }
 
   get closed() {
@@ -70,15 +81,12 @@ export class Room {
   }
 
   #listenTo(userId) {
-    if (this.#debug) {
-      const state = this.#store.isDeafened(this.#guild.id, userId) ? ' (deafened)' : '';
-      console.log(`Hearing ${userId}${state}`);
-    }
+    this.#onHearing(userId);
     if (this.#listeners.has(userId)) return;
     if (this.#guild.members.cache.get(userId)?.user.bot) return;
 
     const listener = new Listener(this.#spotter, (label) => {
-      this.#heard(userId, label).catch((error) => console.error('Action failed:', error.message));
+      this.#onPhrase(userId, label).catch((error) => console.error('Action failed:', error.message));
     });
     const audio = this.#connection.receiver.subscribe(userId, {
       end: { behavior: EndBehaviorType.Manual },
@@ -90,41 +98,4 @@ export class Room {
     });
     this.#listeners.set(userId, { listener, audio });
   }
-
-  async #heard(speakerId, label) {
-    const { id } = this.#guild;
-    const action = decide({
-      label,
-      speakerId,
-      isDeafened: (userId) => this.#store.isDeafened(id, userId),
-      numbers: this.#store.guild(id).numbers,
-      msSinceLastChange: Date.now() - (this.#lastChange.get(speakerId) ?? -Infinity),
-    });
-    if (this.#debug) console.log(`Phrase ${label} from ${speakerId} ->`, action?.type ?? 'nothing');
-    if (!action) return;
-    this.#lastChange.set(action.userId, Date.now());
-    if (action.type === 'deafen') await deafen(this.#guild, this.#store, action.userId);
-    else await undeafen(this.#guild, this.#store, action.userId);
-  }
-}
-
-export async function deafen(guild, store, userId) {
-  // Recorded first: if the bot dies in between, it still knows to undo this.
-  store.setDeafened(guild.id, userId, true);
-  try {
-    const member = await guild.members.fetch(userId);
-    await member.voice.setDeaf(true, 'Said "deafen me"');
-  } catch (error) {
-    store.setDeafened(guild.id, userId, false);
-    throw error;
-  }
-}
-
-/** If this fails, the person stays on the list and is undeafened when they next join voice. */
-export async function undeafen(guild, store, userId) {
-  const member = await guild.members.fetch(userId);
-  if (!member.voice.channelId) return false;
-  await member.voice.setDeaf(false, 'Asked to come back');
-  store.setDeafened(guild.id, userId, false);
-  return true;
 }

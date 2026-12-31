@@ -4,6 +4,8 @@ export const COOLDOWN_MS = 3000;
 /**
  * Turns a heard phrase into an action, or null for "do nothing".
  *
+ * "Deafened" here means sent away by the bot, in the quiet channel or not.
+ *
  * - "deafen me" deafens only the speaker. Nobody can deafen someone else.
  * - A deafened speaker comes back with "undeafen me" OR "deafen me", because
  *   the "un" is easy to mishear. "Defend me" counts too, but only for them: it

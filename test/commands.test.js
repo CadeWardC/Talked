@@ -4,30 +4,20 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, test } from 'node:test';
 import { handleCommand } from '../src/commands.js';
-import { deafen, undeafen } from '../src/room.js';
 import { Store } from '../src/store.js';
 
-let dir, store, voice, gone, guild;
+let dir, store, gone, guild, brought;
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), 'talked-'));
   store = new Store(join(dir, 'state.json'));
-  voice = {};
   gone = new Set();
+  brought = [];
   guild = {
     id: 'g',
     members: {
       async fetch(id) {
         if (gone.has(id)) throw Object.assign(new Error('Unknown Member'), { code: 10007 });
-        return {
-          voice: (voice[id] ??= {
-            channelId: 'c',
-            deaf: false,
-            async setDeaf(on) {
-              if (this.fail) throw new Error('Missing Permissions');
-              this.deaf = on;
-            },
-          }),
-        };
+        return { voice: { channel: { id: 'quiet' } } };
       },
     },
   };
@@ -41,9 +31,9 @@ async function command(commandName, userId, options = {}) {
     {
       commandName, guild, user: { id: userId }, reply, editReply: reply,
       deferReply: async () => {},
-      options: { getInteger: () => options.number, getUser: () => options.person ?? null },
+      options: { getInteger: () => options.number, getUser: () => options.person ?? null, getChannel: () => options.channel ?? null },
     },
-    { store },
+    { store, callFor: () => ({ bringBack: async (id) => brought.push(id) }) },
   );
   return said;
 }
@@ -62,23 +52,13 @@ test('/number frees the number of someone who left the server', async () => {
 
 test('/undeafen brings someone back, and leaves people the bot did not deafen alone', async () => {
   assert.match(await command('undeafen', 'cade'), /haven't deafened/);
-  await deafen(guild, store, 'cade');
-  assert.equal(voice.cade.deaf, true);
-  await command('undeafen', 'sam', { person: { id: 'cade' } });
-  assert.equal(voice.cade.deaf, false);
-  assert.equal(store.isDeafened('g', 'cade'), false);
+  store.setAway('g', 'cade', true);
+  assert.match(await command('undeafen', 'sam', { person: { id: 'cade' } }), /<@cade> is back/);
+  assert.deepEqual(brought, ['cade']);
 });
 
-test('a failed deafen is not remembered', async () => {
-  await guild.members.fetch('cade');
-  voice.cade.fail = true;
-  await assert.rejects(deafen(guild, store, 'cade'));
-  assert.equal(store.isDeafened('g', 'cade'), false);
-});
-
-test('someone who left voice stays on the list until they are back', async () => {
-  await deafen(guild, store, 'cade');
-  voice.cade.channelId = null;
-  assert.equal(await undeafen(guild, store, 'cade'), false);
-  assert.equal(store.isDeafened('g', 'cade'), true);
+test('the main and quiet channels cannot be the same', async () => {
+  Object.assign(store.guild('g'), { channelId: 'main', quietChannelId: 'quiet' });
+  assert.match(await command('quiet', 'cade', { channel: { id: 'main' } }), /Pick a different one/);
+  assert.match(await command('join', 'cade'), /That's the quiet channel/);
 });
